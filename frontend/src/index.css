@@ -1,0 +1,93 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background: var(--mantine-color-dark-8, #1a1b1e);
+  min-height: 100vh;
+}
+
+/* 3D-style panels: depth with layered shadows */
+.panel-3d {
+  padding: var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-md);
+  background: var(--mantine-color-dark-6);
+  border: 1px solid var(--mantine-color-dark-4);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    0 8px 16px rgba(0, 0, 0, 0.2);
+  transform: translateZ(0);
+  transition: box-shadow 0.2s ease;
+}
+
+.panel-3d:hover {
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    0 6px 12px rgba(0, 0, 0, 0.3),
+    0 12px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* Responsive: keep desktop layout above 62em (Mantine md), stack below */
+@media (max-width: 62em) {
+  .app-main-flex {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .app-aside {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .app-main {
+    width: 100% !important;
+    min-height: 280px;
+  }
+
+  .app-task-columns {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow: auto;
+    min-height: 240px;
+  }
+
+  .app-task-col {
+    flex: 0 0 auto !important;
+    min-height: 200px;
+  }
+
+  .app-task-col-scroll {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 48em) {
+  .app-container {
+    padding-left: var(--mantine-spacing-sm);
+    padding-right: var(--mantine-spacing-sm);
+  }
+
+  .app-task-col-scroll {
+    max-height: 180px;
+  }
+}
+
+@media (max-width: 36em) {
+  .app-header {
+    padding-left: var(--mantine-spacing-sm);
+    padding-right: var(--mantine-spacing-sm);
+  }
+
+  .app-task-col-scroll {
+    max-height: 160px;
+  }
+}
